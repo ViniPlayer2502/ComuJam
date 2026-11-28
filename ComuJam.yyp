@@ -46,6 +46,7 @@
     {"id":{"name":"obj_tween","path":"objects/obj_tween/obj_tween.yy",},},
     {"id":{"name":"r_base","path":"rooms/r_base/r_base.yy",},},
     {"id":{"name":"r_end_game","path":"rooms/r_end_game/r_end_game.yy",},},
+    {"id":{"name":"r_gjmv","path":"rooms/r_gjmv/r_gjmv.yy",},},
     {"id":{"name":"r_menu","path":"rooms/r_menu/r_menu.yy",},},
     {"id":{"name":"r_pacto","path":"rooms/r_pacto/r_pacto.yy",},},
     {"id":{"name":"scr_exemplo_teste","path":"scripts/scr_exemplo_teste/scr_exemplo_teste.yy",},},
@@ -63,6 +64,7 @@
     {"roomId":{"name":"r_base","path":"rooms/r_base/r_base.yy",},},
     {"roomId":{"name":"r_pacto","path":"rooms/r_pacto/r_pacto.yy",},},
     {"roomId":{"name":"r_end_game","path":"rooms/r_end_game/r_end_game.yy",},},
+    {"roomId":{"name":"r_gjmv","path":"rooms/r_gjmv/r_gjmv.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[
