@@ -119,7 +119,7 @@ if (attack && attack_cooldown <= 0)
 
 	hit.dir = dir
 
-	attack_cooldown = 20
+	attack_cooldown = global.cooldown
 }
 
 attack_cooldown --

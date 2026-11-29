@@ -11,5 +11,5 @@ val_cor = 0;
 
 minha_funcao = function()
 {
-    
+    game_end();
 }
