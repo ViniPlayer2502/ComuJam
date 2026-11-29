@@ -17,3 +17,12 @@ spr_idle = sprite_index; // Puxa automaticamente o sprite normal que você coloc
 spr_atk = sprite_index;  // Cada chefe filho vai trocar isso pelo sprite de ataque dele
 atacando = false;
 timer_anim_atk = 0;
+
+move_spd = 1.5; // Velocidade que o boss anda atrás de você
+dash_spd = 0;   // Impulso extra para o ataque da Ira
+hspd = 0;
+vspd = 0;
+grav = 0.5;
+dir = 1;
+
+escala_x = abs(image_xscale);

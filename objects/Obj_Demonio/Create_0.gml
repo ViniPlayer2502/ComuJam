@@ -13,3 +13,5 @@ hp = hp_max;
 tempo_ataque = 90;
 
 eh_demonio = true;
+
+move_spd = 2.5;

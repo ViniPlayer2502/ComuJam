@@ -13,6 +13,43 @@ if (morto) {
 
 if (invencivel_boss > 0) invencivel_boss--;
 
+// Vira para o lado do player e anda na direção dele
+if (instance_exists(obj_player)) {
+    var _dist = obj_player.x - x;
+    if (abs(_dist) > 16) {
+        dir = sign(_dist);
+    }
+}
+image_xscale = dir * escala_x;
+
+// Soma o passo normal com o impulso do dash
+hspd = (dir * move_spd) + dash_spd;
+dash_spd = lerp(dash_spd, 0, 0.1); // Freia o dash aos poucos
+
+// Gravidade
+if (!place_meeting(x, y + 1, obj_solid)) {
+    vspd += grav;
+}
+
+// Colisão Horizontal com paredes
+if (place_meeting(x + hspd, y, obj_solid)) {
+    while (!place_meeting(x + sign(hspd), y, obj_solid)) {
+        x += sign(hspd);
+    }
+    hspd = 0;
+    dash_spd = 0;
+}
+x += hspd;
+
+// Colisão Vertical com o chão
+if (place_meeting(x, y + vspd, obj_solid)) {
+    while (!place_meeting(x, y + sign(vspd), obj_solid)) {
+        y += sign(vspd);
+    }
+    vspd = 0;
+}
+y += vspd;
+
 // Toma dano do golpe do player
 var _hit = instance_place(x, y, obj_attack_box);
 if (_hit != noone && invencivel_boss <= 0) {
