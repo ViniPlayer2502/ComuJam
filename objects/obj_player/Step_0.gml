@@ -15,12 +15,11 @@ var ground = place_meeting(x,y+1,obj_solid)
 
 
 #region DIREÇÃO
+if (right) dir = 1;
+if (left) dir = -1;
 
-if (right) dir = 1
-if (left) dir = -1
-
-image_xscale = dir
-
+image_xscale = dir * escala;
+image_yscale = escala;
 #endregion
 
 
@@ -59,13 +58,9 @@ if (jump)
 
 
 #region VELOCIDADE
-
-var spd = walk_spd
-
-if (run) spd = global.spd_run
-
-hspd = (right - left) * spd
-
+var spd = walk_spd;
+if (run) spd = run_spd;
+hspd = (right - left) * spd;
 #endregion
 
 
@@ -106,24 +101,19 @@ y += vspd
 
 
 #region ATAQUE
-
 if (attack && attack_cooldown <= 0)
 {
-	state = PlayerState.ATTACK
-	image_index = 0
+    state = PlayerState.ATTACK;
+    image_index = 0;
+    attack_timer = attack_time;
 
-	attack_timer = attack_time
+    var hit = instance_create_layer(x + (dir * 20 * escala), y, "Instances", obj_attack_box);
+    hit.dir = dir;
+    hit.dano = dano_player; // Passa o dano atual do player para a hitbox
 
-	// CRIA A HITBOX NA DIREÇÃO DO PLAYER
-	var hit = instance_create_layer( x + (dir * 20), y, "Instances", obj_attack_box)
-
-	hit.dir = dir
-
-	attack_cooldown = global.cooldown
+    attack_cooldown = cooldown_max;
 }
-
-attack_cooldown --
-
+attack_cooldown--;
 #endregion
 
 
@@ -205,20 +195,21 @@ switch(state)
 
 
 #region VIDA
+if (invencivel > 0) {
+    invencivel--;
+    image_alpha = 0.5;
+} else {
+    image_alpha = 1;
+}
+
+var _boss_encostou = instance_place(x, y, obj_control_boss);
+var _levou_hit = (_boss_encostou != noone && !_boss_encostou.morto) || place_meeting(x, y, obj_tiro_boss);
+
+if (invencivel <= 0 && _levou_hit) {
+    vida_atual -= dano_recebido;
+    invencivel = 60;
+}
 
 vida_atual = clamp(vida_atual, 0, vida_maxima);
-
-if (vida_atual <= 0) 
-{
-    room_restart();
-}
-	
-if(place_meeting(x,y,Obj_inimigo or Obj_inimigo_1 or Obj_inimigo_2 or Obj_inimigo_3 or Obj_inimigo_4))
-{
-	vida_atual -= 1
-	mask_index = Sprite7
-}else{
-	mask_index = spr_player_hitbox
-}
-
+if (vida_atual <= 0) room_restart();
 #endregion

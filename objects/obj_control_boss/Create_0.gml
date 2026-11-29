@@ -1,5 +1,13 @@
-hp_max = 100;
+hp_max = 20;
 hp = hp_max;
-tempo_ataque = 120; // 2 segundos (em 60 FPS)
+nome_boss = "CHEFE";
+
+tempo_ataque = 120;
 timer = tempo_ataque;
-lista_ataques = []; // Cada chefe vai preencher sua lista
+invencivel_boss = 0;
+
+meu_poder = noone;
+lista_ataques = [];
+
+morto = false;
+timer_saida = 90; // 1.5 segundo antes de voltar ao hub ou ir pra vitória
