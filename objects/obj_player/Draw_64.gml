@@ -1,15 +1,13 @@
-var _escala = 3;            // Aumente ou diminua esse valor para ajustar o tamanho
-var _espaco = 18 * _escala; // Distância entre um coração e outro
-var _x_inicial = 20;
-var _y_inicial = 20;
+var _escala = 1.2; // Para 30x34px, 1.2 fica proporcional (use 1 para o tamanho exato)
+var _largura_coracao = sprite_get_width(spr_vida) * _escala;
+var _espaco = _largura_coracao + 6; // Deixa 6px de espaço livre entre cada coração
 
-// O loop para na vida_atual: quando você toma dano, os corações perdidos param de ser desenhados
 for (var i = 0; i < vida_atual; i++) {
     draw_sprite_ext(
-        spr_vida, // Troque pelo nome exato do seu sprite de coração
+        spr_vida,
         0,
-        _x_inicial + (i * _espaco),
-        _y_inicial,
+        20 + (i * _espaco),
+        20,
         _escala,
         _escala,
         0,

@@ -1,11 +1,11 @@
-// Se o chefe já morreu, espera o timer e muda de sala
+// No topo do Step (troca de sala após morrer)
 if (morto) {
     timer_saida--;
     if (timer_saida <= 0) {
-        if (object_index == Obj_Demonio) {
-            room_goto(rm_vitoria);
+        if (eh_demonio) {
+            room_goto_next();
         } else {
-            room_goto(rm_hub);
+            room_goto_next();
         }
     }
     exit;
@@ -25,19 +25,35 @@ timer--;
 if (timer <= 0 && array_length(lista_ataques) > 0) {
     var _atk = lista_ataques[irandom(array_length(lista_ataques) - 1)];
     _atk();
+    
+    // Troca para o sprite de ataque do frame 0
+    atacando = true;
+    sprite_index = spr_atk;
+    image_index = 0;
+    timer_anim_atk = 25; // Garante que dê tempo de ver mesmo se tiver só 1 frame
+    
     timer = tempo_ataque;
 }
 
-// Morreu: remove poder da lista do Demônio e ativa a maldição
+// Volta para o sprite parado assim que a animação terminar
+if (atacando) {
+    timer_anim_atk--;
+    if (timer_anim_atk <= 0 && image_index >= image_number - 1) {
+        atacando = false;
+        sprite_index = spr_idle;
+        image_index = 0;
+    }
+}
+
 if (hp <= 0) {
     var _pos = array_get_index(global.pecados_restantes, meu_poder);
     if (_pos != -1) array_delete(global.pecados_restantes, _pos, 1);
 
-    if (object_index == Obj_inimigo)   global.maldicao_avareza = true;
-    if (object_index == Obj_inimigo_1) global.maldicao_ira = true;
-    if (object_index == Obj_inimigo_2) global.maldicao_gula = true;
-    if (object_index == Obj_inimigo_3) global.maldicao_preguica = true;
+    if (meu_poder == scr_atk_avareza)  global.maldicao_avareza = true;
+    if (meu_poder == scr_atk_ira)      global.maldicao_ira = true;
+    if (meu_poder == scr_atk_gula)     global.maldicao_gula = true;
+    if (meu_poder == scr_atk_preguica) global.maldicao_preguica = true;
 
     morto = true;
-    visible = false; // Fica invisível durante a pausa de saída
+    visible = false;
 }

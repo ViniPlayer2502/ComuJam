@@ -1,1 +1,0 @@
-hp -= global.dano

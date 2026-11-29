@@ -202,12 +202,14 @@ if (invencivel > 0) {
     image_alpha = 1;
 }
 
+var _tiro = instance_place(x, y, obj_tiro_boss);
 var _boss_encostou = instance_place(x, y, obj_control_boss);
-var _levou_hit = (_boss_encostou != noone && !_boss_encostou.morto) || place_meeting(x, y, obj_tiro_boss);
+var _boss_vivo = (_boss_encostou != noone) && (!variable_instance_exists(_boss_encostou, "morto") || !_boss_encostou.morto);
 
-if (invencivel <= 0 && _levou_hit) {
+if (invencivel <= 0 && (_boss_vivo || _tiro != noone)) {
     vida_atual -= dano_recebido;
     invencivel = 60;
+    if (_tiro != noone) instance_destroy(_tiro);
 }
 
 vida_atual = clamp(vida_atual, 0, vida_maxima);

@@ -9,7 +9,7 @@ grav = 0.5;
 max_fall = 10;
 
 jump_spd = 7;
-escala = 1; // Controla o tamanho sem conflitar com dir (-1 ou 1)
+escala = 3; // Controla o tamanho sem conflitar com dir (-1 ou 1)
 #endregion
 
 #region/// DOUBLE JUMP
