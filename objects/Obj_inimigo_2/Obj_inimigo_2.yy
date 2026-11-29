@@ -1,9 +1,7 @@
 {
   "$GMObject":"",
   "%Name":"Obj_inimigo_2",
-  "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-  ],
+  "eventList":[],
   "managed":true,
   "name":"Obj_inimigo_2",
   "overriddenProperties":[],
@@ -11,7 +9,10 @@
     "name":"Objects",
     "path":"folders/Objects.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_control_boss",
+    "path":"objects/obj_control_boss/obj_control_boss.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
@@ -30,8 +31,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"inimigo",
-    "path":"sprites/inimigo/inimigo.yy",
+    "name":"inimigo_gula",
+    "path":"sprites/inimigo_gula/inimigo_gula.yy",
   },
   "spriteMaskId":null,
   "visible":true,

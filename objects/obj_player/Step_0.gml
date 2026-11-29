@@ -204,20 +204,6 @@ switch(state)
 #endregion
 
 
-#region CAMERA SUAVE
-
-var cam = view_camera[0]
-
-var cx = camera_get_view_x(cam)
-var cy = camera_get_view_y(cam)
-
-cx += ((x - camera_get_view_width(cam)/2) - cx) * 0.1
-cy += ((y - camera_get_view_height(cam)/2) - cy) * 0.1
-
-camera_set_view_pos(cam,cx,cy)
-
-#endregion
-
 #region VIDA
 
 vida_atual = clamp(vida_atual, 0, vida_maxima);
@@ -227,7 +213,7 @@ if (vida_atual <= 0)
     room_restart();
 }
 	
-if(place_meeting( x,y,Obj_inimigo and Obj_inimigo_1))
+if(place_meeting(x,y,Obj_inimigo or Obj_inimigo_1 or Obj_inimigo_2 or Obj_inimigo_3 or Obj_inimigo_4))
 {
 	vida_atual -= 1
 	mask_index = Sprite7

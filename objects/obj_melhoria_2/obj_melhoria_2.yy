@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_melhoria",
-    "path":"sprites/spr_melhoria/spr_melhoria.yy",
+    "name":"spr_melhoria_2",
+    "path":"sprites/spr_melhoria_2/spr_melhoria_2.yy",
   },
   "spriteMaskId":null,
   "visible":true,

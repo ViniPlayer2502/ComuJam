@@ -1,7 +1,7 @@
 {
   "$GMRoom":"v1",
   "%Name":"r_end_game",
-  "creationCodeFile":"",
+  "creationCodeFile":"rooms/r_end_game/RoomCreationCode.gml",
   "inheritCode":false,
   "inheritCreationOrder":false,
   "inheritLayers":false,

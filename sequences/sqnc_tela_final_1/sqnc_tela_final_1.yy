@@ -10,7 +10,13 @@
   "backdropYOffset":0.0,
   "events":{
     "$KeyframeStore<MessageEventKeyframe>":"",
-    "Keyframes":[],
+    "Keyframes":[
+      {"$Keyframe<MessageEventKeyframe>":"","Channels":{
+          "0":{"$MessageEventKeyframe":"","Events":[
+              "room_goto_next",
+            ],"resourceType":"MessageEventKeyframe","resourceVersion":"2.0",},
+        },"Disabled":false,"id":"db988f05-1a12-4a82-98c4-a0f4043c0bb3","IsCreationKey":false,"Key":59.9999,"Length":1.0,"resourceType":"Keyframe<MessageEventKeyframe>","resourceVersion":"2.0","Stretch":false,},
+    ],
     "resourceType":"KeyframeStore<MessageEventKeyframe>",
     "resourceVersion":"2.0",
   },
@@ -30,12 +36,12 @@
     "path":"folders/sqnc.yy",
   },
   "playback":0,
-  "playbackSpeed":15.0,
+  "playbackSpeed":4.0,
   "playbackSpeedType":0,
   "resourceType":"GMSequence",
   "resourceVersion":"2.0",
   "seqHeight":94.5,
-  "seqWidth":1076.0,
+  "seqWidth":1116.0,
   "showBackdrop":true,
   "showBackdropImage":false,
   "spriteId":null,
