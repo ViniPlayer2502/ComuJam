@@ -12,15 +12,16 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"d31dfe6e-7649-403a-9086-32073cbc9f89","name":"d31dfe6e-7649-403a-9086-32073cbc9f89","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"56ccfb92-cd47-4369-bc17-c645bda3c531","name":"56ccfb92-cd47-4369-bc17-c645bda3c531","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"97532909-d0a3-4b68-82ee-3cc28e97bea6","name":"97532909-d0a3-4b68-82ee-3cc28e97bea6","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"46089f57-4a6c-4ccc-b625-a9f9c11b7435","name":"46089f57-4a6c-4ccc-b625-a9f9c11b7435","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"de33d87a-af82-4ccc-9dd9-2c11f6f24768","name":"de33d87a-af82-4ccc-9dd9-2c11f6f24768","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":36,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"48d1706f-f4f2-4ae2-81de-8a1d41b57e48","blendMode":0,"displayName":"default","isLocked":false,"name":"48d1706f-f4f2-4ae2-81de-8a1d41b57e48","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"379f5cd0-d4ff-4216-be6d-5aed51ea1094","blendMode":0,"displayName":"default","isLocked":false,"name":"379f5cd0-d4ff-4216-be6d-5aed51ea1094","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_cut_caindo",
   "nineSlice":null,
@@ -50,7 +51,7 @@
     },
     "eventStubScript":null,
     "eventToFunction":{},
-    "length":2.0,
+    "length":3.0,
     "lockOrigin":false,
     "moments":{
       "$KeyframeStore<MomentsEventKeyframe>":"",
@@ -70,11 +71,14 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"d31dfe6e-7649-403a-9086-32073cbc9f89","path":"sprites/spr_cut_caindo/spr_cut_caindo.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"496c30de-a8dd-430f-9a9c-d7821c422a95","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"97532909-d0a3-4b68-82ee-3cc28e97bea6","path":"sprites/spr_cut_caindo/spr_cut_caindo.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"486a892e-4811-411c-a161-fc2e987780e3","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"56ccfb92-cd47-4369-bc17-c645bda3c531","path":"sprites/spr_cut_caindo/spr_cut_caindo.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"b689bf96-0ecc-4b42-a3ec-ef9eb7df82ec","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"46089f57-4a6c-4ccc-b625-a9f9c11b7435","path":"sprites/spr_cut_caindo/spr_cut_caindo.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"7f2d3887-2c33-457f-b7a1-e8028e71cac6","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"de33d87a-af82-4ccc-9dd9-2c11f6f24768","path":"sprites/spr_cut_caindo/spr_cut_caindo.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"df07cffe-b7f4-4e39-bc11-5664fd38042f","IsCreationKey":false,"Key":2.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
