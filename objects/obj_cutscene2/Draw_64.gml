@@ -18,6 +18,15 @@ var quadro = 0
 if (sprite_atual == spr_cut_caindo) quadro = floor(frame) mod sprite_get_number(spr_cut_caindo)
 draw_sprite_ext(sprite_atual, quadro, meio_x + tx, pos_y + ty, escala, escala, 0, c_white, 1)
 
+// ===== POEIRA (em volta dele, espalhando e sumindo) =====
+if (poeira_tempo > 0)
+{
+	var progresso = 1 - poeira_tempo / poeira_duracao       // vai de 0 até 1
+	var esc_poeira = escala * (0.8 + progresso * 0.6)        // cresce um pouco
+	var alpha_poeira = 1 - progresso                          // e vai sumindo
+	draw_sprite_ext(spr_cut_poeira, 0, meio_x + tx, pos_y + ty, esc_poeira, esc_poeira, 0, c_white, alpha_poeira)
+}
+
 // ===== CAIXA DE TEXTO =====
 if (letras > 0)
 {

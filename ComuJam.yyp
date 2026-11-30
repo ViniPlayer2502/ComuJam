@@ -151,6 +151,8 @@
     {"id":{"name":"spr_cut_joelho","path":"sprites/spr_cut_joelho/spr_cut_joelho.yy",},},
     {"id":{"name":"spr_cut_empe","path":"sprites/spr_cut_empe/spr_cut_empe.yy",},},
     {"id":{"name":"spr_cut_fundo","path":"sprites/spr_cut_fundo/spr_cut_fundo.yy",},},
+    {"id":{"name":"spr_cut_levantando","path":"sprites/spr_cut_levantando/spr_cut_levantando.yy",},},
+    {"id":{"name":"spr_cut_poeira","path":"sprites/spr_cut_poeira/spr_cut_poeira.yy",},},
   ],
   "resourceType":"GMProject",
   "resourceVersion":"2.0",

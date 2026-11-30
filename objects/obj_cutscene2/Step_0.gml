@@ -5,6 +5,7 @@ if (estado != "saindo" && (keyboard_check_pressed(vk_enter) || mouse_check_butto
 }
 
 if (tremor > 0) tremor = tremor - 1
+if (poeira_tempo > 0) poeira_tempo = poeira_tempo - 1
 
 
 // ===== CAINDO =====
@@ -18,6 +19,7 @@ if (estado == "caindo")
 	{
 		pos_y = chao
 		tremor = 20                 // PUM! a tela treme
+		poeira_tempo = poeira_duracao // ...e sobe poeira
 		sprite_atual = spr_cut_joelho
 		estado = "no_chao"
 		timer = 60
@@ -62,7 +64,19 @@ else if (estado == "lendo")
 	timer = timer - 1
 	if (timer <= 0)
 	{
-		sprite_atual = spr_cut_empe // levanta!
+		sprite_atual = spr_cut_levantando // começa a levantar...
+		estado = "levantando"
+		timer = 25
+	}
+}
+
+// ===== LEVANTANDO (meio do caminho) =====
+else if (estado == "levantando")
+{
+	timer = timer - 1
+	if (timer <= 0)
+	{
+		sprite_atual = spr_cut_empe // ...e fica em pé!
 		estado = "em_pe"
 		timer = 45
 	}

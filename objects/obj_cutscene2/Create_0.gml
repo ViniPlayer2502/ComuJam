@@ -3,7 +3,7 @@
 //   1ª vez:           cai do céu -> bate no chão -> de joelho -> "Vamos lá!" -> levanta
 //   "Tentar de novo": já começa de joelho -> "Ainda bem que era um sonho..." -> levanta
 
-escala = 6        // os desenhos são pequenos (17x18), então desenhamos 6x maiores
+escala = 3        // os desenhos são pequenos (34x36), então desenhamos 3x maiores
 chao = 610        // altura (na tela) onde os pés dele param
 meio_x = 640      // meio da tela (a tela tem 1280 de largura)
 
@@ -38,3 +38,7 @@ else
 }
 
 frame = 0 // quadro da animação de queda
+
+// Poeira quando ele bate no chão
+poeira_tempo = 0   // quanto tempo falta pra poeira sumir (0 = sem poeira)
+poeira_duracao = 40
