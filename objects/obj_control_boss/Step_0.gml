@@ -2,9 +2,9 @@ if (morto) {
     timer_saida--;
     if (timer_saida <= 0 || (timer_saida < 180 && (keyboard_check_pressed(vk_enter) || keyboard_check_pressed(vk_space)))) {
         if (eh_demonio) {
-            room_goto(rm_vitoria);
+            room_goto_next();
         } else {
-            room_goto(rm_hub);
+            room_goto_next();
         }
     }
     exit;
