@@ -2,7 +2,7 @@
 audio_stop_all()
 
 // Só começa se ainda não estiver tocando, pra não recomeçar a cada sala
-//if (!audio_is_playing(soun_4))
-//{
-//	audio_play_sound(soun_4, 0, true)
-//}
+if (!audio_is_playing(soun_4))
+{
+	audio_play_sound(soun_4, 0, true)
+}
