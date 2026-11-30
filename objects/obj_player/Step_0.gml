@@ -11,8 +11,6 @@ var interact = keyboard_check_pressed(ord("E"))
 
 var ground = place_meeting(x,y+1,obj_solid)
 
-var parry = mouse_check_button_pressed(mb_right);
-
 #endregion
 
 
@@ -229,3 +227,6 @@ if (vida_atual <= 0) {
 #endregion
 
 
+if (keyboard_check_pressed(vk_f11)) {
+    window_set_fullscreen(!window_get_fullscreen());
+}
