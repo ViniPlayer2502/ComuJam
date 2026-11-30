@@ -221,7 +221,7 @@ if (invencivel <= 0 && (_boss_vivo || _tiro != noone)) {
 }
 
 vida_atual = clamp(vida_atual, 0, vida_maxima);
-if (vida_atual <= 0) room_restart();
+if (vida_atual <= 0) room_goto(r_game_over); // morreu: vai pra tela "VOCÊ MORREU"
 #endregion
 
 
@@ -291,7 +291,7 @@ if (_boss_vivo) {
 }
 
 vida_atual = clamp(vida_atual, 0, vida_maxima);
-if (vida_atual <= 0) room_restart();
+if (vida_atual <= 0) room_goto(r_game_over); // morreu: vai pra tela "VOCÊ MORREU"
 #endregion
 
 #endregion
