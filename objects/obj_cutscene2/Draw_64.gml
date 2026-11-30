@@ -1,3 +1,19 @@
+// ===== AJUSTAR À TELA =====
+// A cutscene foi feita pra uma tela de 1280x720. Se o jogo estiver maior (ex: tela cheia 1920x1080),
+// a gente "estica" tudo do mesmo jeito, mantendo o formato (sobra faixa preta se a tela for diferente).
+var tela_l = display_get_gui_width()
+var tela_a = display_get_gui_height()
+var esc_tela = min(tela_l / 1280, tela_a / 720)
+var sobra_x = (tela_l - 1280 * esc_tela) / 2
+var sobra_y = (tela_a - 720 * esc_tela) / 2
+
+draw_set_colour(c_black)
+draw_rectangle(0, 0, tela_l, tela_a, false) // fundo preto atrás de tudo
+draw_set_colour(c_white)
+
+// A partir daqui, tudo que for desenhado é aumentado/movido pra caber na tela
+matrix_set(matrix_world, matrix_build(sobra_x, sobra_y, 0, 0, 0, 0, esc_tela, esc_tela, 1))
+
 // Tremor: empurra tudo uns pixels pra um lado aleatório
 var tx = 0
 var ty = 0
@@ -43,6 +59,9 @@ if (letras > 0)
 	draw_set_colour(c_white)
 	draw_text_transformed(640, 120, txt, 1.5, 1.5, 0)
 }
+
+// Para de esticar (volta ao normal)
+matrix_set(matrix_world, matrix_build_identity())
 
 // ===== TELA PRETA (pra escurecer / clarear) =====
 if (escuro > 0)
