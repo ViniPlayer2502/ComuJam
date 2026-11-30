@@ -1,11 +1,10 @@
-// No topo do Step (troca de sala após morrer)
 if (morto) {
     timer_saida--;
-    if (timer_saida <= 0) {
+    if (timer_saida <= 0 || (timer_saida < 180 && (keyboard_check_pressed(vk_enter) || keyboard_check_pressed(vk_space)))) {
         if (eh_demonio) {
-            room_goto_next();
+            room_goto(rm_vitoria);
         } else {
-            room_goto_next();
+            room_goto(rm_hub);
         }
     }
     exit;
@@ -86,11 +85,27 @@ if (hp <= 0) {
     var _pos = array_get_index(global.pecados_restantes, meu_poder);
     if (_pos != -1) array_delete(global.pecados_restantes, _pos, 1);
 
-    if (meu_poder == scr_atk_avareza)  global.maldicao_avareza = true;
-    if (meu_poder == scr_atk_ira)      global.maldicao_ira = true;
-    if (meu_poder == scr_atk_gula)     global.maldicao_gula = true;
-    if (meu_poder == scr_atk_preguica) global.maldicao_preguica = true;
+    if (meu_poder == scr_atk_avareza) {
+        global.maldicao_avareza = true;
+        texto_maldicao = "MALDIÇÃO DA AVAREZA ADQUIRIDA!\nO peso do ouro te atrasa: sua velocidade diminuiu.";
+    }
+    if (meu_poder == scr_atk_ira) {
+        global.maldicao_ira = true;
+        texto_maldicao = "MALDIÇÃO DA IRA ADQUIRIDA!\nA fúria consome sua defesa: você recebe mais dano.";
+    }
+    if (meu_poder == scr_atk_gula) {
+        global.maldicao_gula = true;
+        texto_maldicao = "MALDIÇÃO DA GULA ADQUIRIDA!\nSeu corpo está exausto: sua vida máxima diminuiu.";
+    }
+    if (meu_poder == scr_atk_preguica) {
+        global.maldicao_preguica = true;
+        texto_maldicao = "MALDIÇÃO DA PREGUIÇA ADQUIRIDA!\nO cansaço domina seus braços: seus ataques ficaram mais lentos.";
+    }
+    if (eh_demonio) {
+        texto_maldicao = "O DIABO FOI DERROTADO!\nPreparando o julgamento final...";
+    }
 
+    instance_destroy(obj_tiro_boss);
     morto = true;
     visible = false;
 }

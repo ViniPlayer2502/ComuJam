@@ -188,10 +188,10 @@ switch(state)
 
 }
 
-#endregion
-
 
 estado = state;
+
+#endregion
 
 
 #region INTERAÇÃO
@@ -229,73 +229,3 @@ if (vida_atual <= 0) {
 #endregion
 
 
-#region PARRY
-if (parry && parry_cooldown <= 0 && state != PlayerState.ATTACK) {
-    parry_timer = parry_duracao;
-    parry_cooldown = parry_cooldown_max;
-}
-
-if (parry_timer > 0) parry_timer--;
-if (parry_cooldown > 0) parry_cooldown--;
-
-#region VIDA
-if (invencivel > 0) {
-    invencivel--;
-    image_alpha = 0.5;
-} else {
-    image_alpha = 1;
-}
-
-// Feedback visual: player brilha em azul-ciano durante os frames ativos do parry
-image_blend = (parry_timer > 0) ? c_aqua : c_white;
-
-// 1. PARRY EM PROJÉTEIS (área levemente à frente do player para facilitar o timing)
-if (parry_timer > 0) {
-    var _tiro_parry = collision_circle(x + (dir * 12), y, 26, obj_tiro_boss, false, true);
-    if (_tiro_parry != noone && !_tiro_parry.refletido) {
-        _tiro_parry.refletido = true;
-        _tiro_parry.direction += 180; // Inverte a direção
-        _tiro_parry.image_angle = _tiro_parry.direction;
-        _tiro_parry.speed *= 1.8;     // Devolve o tiro mais rápido
-        _tiro_parry.image_blend = c_aqua;
-
-        parry_timer = 0;
-        parry_cooldown = 0;  // Reseta para permitir parrys seguidos
-        attack_cooldown = 0; // Libera contra-ataque imediato
-        invencivel = 15;
-    }
-}
-
-// Dano normal caso um projétil não rebatido acerte o corpo
-var _tiro = instance_place(x, y, obj_tiro_boss);
-if (_tiro != noone && !_tiro.refletido && invencivel <= 0) {
-    vida_atual -= dano_recebido;
-    invencivel = 60;
-    instance_destroy(_tiro);
-}
-
-// 2. PARRY CORPO A CORPO (ex: investida da Ira ou contato com o chefe)
-var _boss_encostou = instance_place(x, y, obj_control_boss);
-var _boss_vivo = (_boss_encostou != noone) && (!variable_instance_exists(_boss_encostou, "morto") || !_boss_encostou.morto);
-
-if (_boss_vivo) {
-    if (parry_timer > 0) {
-        _boss_encostou.dash_spd = -dir * 8; // Empurra o chefe para trás
-        _boss_encostou.timer += 60;         // Atordoa/atrasa o próximo ataque em 1s
-        _boss_encostou.hp -= dano_player;   // Dano de contra-ataque
-
-        parry_timer = 0;
-        parry_cooldown = 0;
-        attack_cooldown = 0;
-        invencivel = 30;
-    } else if (invencivel <= 0) {
-        vida_atual -= dano_recebido;
-        invencivel = 60;
-    }
-}
-
-vida_atual = clamp(vida_atual, 0, vida_maxima);
-if (vida_atual <= 0) room_goto(r_game_over); // morreu: vai pra tela "VOCÊ MORREU"
-#endregion
-
-#endregion
