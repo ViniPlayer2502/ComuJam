@@ -4,6 +4,12 @@ texto = "Tentar de novo"
 
 minha_funcao = function()
 {
-	scr_resetar_jogo()     // volta as maldições e variáveis globais pro começo
-	room_goto(r__sala1)    // recomeça da fase 1 (sem a cutscene)
+	// Se já está escurecendo, não faz de novo (evita clique duplo)
+	if (instance_exists(obj_transicao)) exit
+
+	scr_resetar_jogo()                 // volta as maldições e variáveis globais pro começo
+	global.tentou_de_novo = true       // avisa a cutscene pra mostrar "Ainda bem que era um sonho..."
+
+	var t = instance_create_depth(0, 0, -1000, obj_transicao) // escurece a tela...
+	t.destino = r_cutscene2                                   // ...e vai pra cutscene
 }

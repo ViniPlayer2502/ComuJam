@@ -1,0 +1,51 @@
+// Tremor: empurra tudo uns pixels pra um lado aleatório
+var tx = 0
+var ty = 0
+if (tremor > 0)
+{
+	tx = irandom_range(-tremor, tremor) / 2
+	ty = irandom_range(-tremor, tremor) / 2
+}
+
+// ===== FUNDO (caverna) =====
+// A imagem tem 2000x801. Aumenta/diminui pra ocupar a altura da tela e centraliza.
+var esc_fundo = 720 / sprite_get_height(spr_cut_fundo)
+var largura_fundo = sprite_get_width(spr_cut_fundo) * esc_fundo
+draw_sprite_ext(spr_cut_fundo, 0, 640 - largura_fundo / 2 + tx, ty, esc_fundo, esc_fundo, 0, c_white, 1)
+
+// ===== PERSONAGEM =====
+var quadro = 0
+if (sprite_atual == spr_cut_caindo) quadro = floor(frame) mod sprite_get_number(spr_cut_caindo)
+draw_sprite_ext(sprite_atual, quadro, meio_x + tx, pos_y + ty, escala, escala, 0, c_white, 1)
+
+// ===== CAIXA DE TEXTO =====
+if (letras > 0)
+{
+	var txt = string_copy(texto_completo, 1, floor(letras))
+
+	draw_set_alpha(0.75)
+	draw_set_colour(c_black)
+	draw_rectangle(140, 70, 1140, 170, false)
+	draw_set_alpha(1)
+
+	draw_set_font(fnt_exemplo_botao)
+	draw_set_halign(fa_center)
+	draw_set_valign(fa_middle)
+	draw_set_colour(c_white)
+	draw_text_transformed(640, 120, txt, 1.5, 1.5, 0)
+}
+
+// ===== TELA PRETA (pra escurecer / clarear) =====
+if (escuro > 0)
+{
+	draw_set_alpha(escuro)
+	draw_set_colour(c_black)
+	draw_rectangle(0, 0, display_get_gui_width(), display_get_gui_height(), false)
+}
+
+// Volta tudo ao normal
+draw_set_alpha(1)
+draw_set_colour(c_white)
+draw_set_halign(fa_left)
+draw_set_valign(fa_top)
+draw_set_font(-1)
