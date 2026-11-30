@@ -26,3 +26,6 @@ grav = 0.5;
 dir = 1;
 
 escala_x = abs(image_xscale);
+
+tempo_esc = 0;
+tempo_esc_max = game_get_speed(gamespeed_fps) * 5; // 5 segundos
