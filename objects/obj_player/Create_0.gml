@@ -74,3 +74,7 @@ vida_atual = vida_maxima;
 #endregion
 
 mostra_estado = false;
+
+if (room == r__sala3 || room == r__sala5) {
+    vel_pulo *= 1.25; // Troque "vel_pulo" pelo nome exato da sua variável de pulo
+}
