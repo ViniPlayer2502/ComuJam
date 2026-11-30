@@ -27,32 +27,7 @@ image_yscale = escala;
 #endregion
 
 
-#region AGACHAR
-// Testa com a máscara em pé se há teto impedindo o player de levantar
-var _mask_anterior = mask_index;
-mask_index = spr_player;
-var _tem_teto = place_meeting(x, y, obj_solid);
-mask_index = _mask_anterior;
 
-if (ground && dash_timer <= 0 && state != PlayerState.ATTACK)
-{
-    if (crouch)
-    {
-        agachado = true;
-    }
-    else if (!_tem_teto)
-    {
-        agachado = false;
-    }
-}
-else if (!_tem_teto)
-{
-    agachado = false;
-}
-
-// Diminui a hitbox enquanto agachado para passar por passagens baixas
-mask_index = agachado ? spr_player_agachado : spr_player;
-#endregion
 
 
 #region GRAVIDADE
