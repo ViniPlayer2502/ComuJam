@@ -8,6 +8,7 @@
   "instanceCreationOrder":[
     {"name":"inst_7E797A0B","path":"rooms/r_menu/r_menu.yy",},
     {"name":"inst_9A79122","path":"rooms/r_menu/r_menu.yy",},
+    {"name":"inst_3E006518","path":"rooms/r_menu/r_menu.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -20,6 +21,11 @@
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_botao_1","path":"objects/obj_botao_1/obj_botao_1.yy",},"propertyId":{"name":"cor2","path":"objects/obj_botao_1/obj_botao_1.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"$FF000099",},
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_botao_1","path":"objects/obj_botao_1/obj_botao_1.yy",},"propertyId":{"name":"cor1","path":"objects/obj_botao_1/obj_botao_1.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"$FF000019",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":3.5,"scaleY":1.5,"x":640.0,"y":568.0,},
+        {"$GMRInstance":"v4","%Name":"inst_3E006518","colour":2868903935,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_3E006518","objectId":{"name":"obj_botao_2","path":"objects/obj_botao_2/obj_botao_2.yy",},"properties":[
+            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_botao_2","path":"objects/obj_botao_2/obj_botao_2.yy",},"propertyId":{"name":"texto","path":"objects/obj_botao_2/obj_botao_2.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"\"Tutorial\"",},
+            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_botao_2","path":"objects/obj_botao_2/obj_botao_2.yy",},"propertyId":{"name":"cor1","path":"objects/obj_botao_2/obj_botao_2.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"$FF000019",},
+            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_botao_2","path":"objects/obj_botao_2/obj_botao_2.yy",},"propertyId":{"name":"cor2","path":"objects/obj_botao_2/obj_botao_2.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"$FF000099",},
+          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":2.0,"scaleY":1.0,"x":1216.0,"y":688.0,},
       ],"layers":[],"name":"Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRAssetLayer":"","%Name":"ass","assets":[
         {"$GMRSpriteGraphic":"v1","%Name":"graphic_20BD1474","animationSpeed":1.0,"colour":251658240,"frozen":false,"headPosition":0.0,"ignore":false,"inheritedItemId":null,"inheritItemSettings":false,"name":"graphic_20BD1474","resourceType":"GMRSpriteGraphic","resourceVersion":"2.0","rotation":0.0,"scaleX":13.326666,"scaleY":3.7657804,"spriteId":{"name":"spr_melhoria_1","path":"sprites/spr_melhoria_1/spr_melhoria_1.yy",},"x":218.09338,"y":26.990051,},

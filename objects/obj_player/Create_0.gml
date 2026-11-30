@@ -1,3 +1,6 @@
+event_inherited();
+estado = "";
+
 #region/// MOVIMENTO
 walk_spd = 2;
 run_spd = global.spd_run;
@@ -68,6 +71,13 @@ if (global.maldicao_preguica) {
 }
 
 vida_atual = vida_maxima;
+#endregion
+
+#region/// PARRY
+parry_timer = 0;         // Tempo em que a defesa perfeita fica ativa
+parry_duracao = 12;      // 12 frames (0.2s a 60 FPS)
+parry_cooldown = 0;      // Tempo de espera se errar o parry
+parry_cooldown_max = 45; // 0.75s de punição se errar
 #endregion
 
 mostra_estado = false;

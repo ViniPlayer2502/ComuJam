@@ -94,3 +94,11 @@ if (hp <= 0) {
     morto = true;
     visible = false;
 }
+
+// Toma dano alto quando recebe de volta um projétil rebatido pelo parry
+var _tiro_devolvido = instance_place(x, y, obj_tiro_boss);
+if (_tiro_devolvido != noone && _tiro_devolvido.refletido) {
+    hp -= 3;
+    invencivel_boss = 10;
+    instance_destroy(_tiro_devolvido);
+}
