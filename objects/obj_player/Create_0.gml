@@ -34,16 +34,29 @@ dano_player = 1;
 #endregion
 
 #region/// ESTADOS
-enum PlayerState
-{
+enum PlayerState {
     IDLE,
     MOVE,
-    JUMP,
     FALL,
-    ATTACK
+    ATTACK,
+    CROUCH
 }
 
 state = PlayerState.IDLE;
+#endregion
+
+#region/// DASH
+dash_timer = 0;
+dash_duracao = 10;
+dash_spd = 12;
+dash_cooldown = 0;
+dash_cooldown_max = 45;
+dash_dir = 1;
+#endregion
+
+#region/// AGACHAR
+agachado = false;
+crouch_spd = walk_spd * 0.5;
 #endregion
 
 #region/// VIDA
@@ -75,6 +88,3 @@ vida_atual = vida_maxima;
 
 mostra_estado = false;
 
-if (room == r__sala3 || room == r__sala5) {
-    vel_pulo *= 1.25; // Troque "vel_pulo" pelo nome exato da sua variável de pulo
-}

@@ -14,7 +14,7 @@ function scr_atk_ira() {
     if (!instance_exists(obj_player)) return;
     var _lado = sign(obj_player.x - x);
     if (_lado == 0) _lado = 1;
-    dash_spd = _lado * 14;
+    dash_spd = _lado * dash_forca;
 }
 
 function scr_atk_gula() {
