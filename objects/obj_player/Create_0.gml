@@ -88,3 +88,9 @@ vida_atual = vida_maxima;
 
 mostra_estado = false;
 
+<<<<<<< HEAD
+=======
+if (room == r__sala3 || room == r__sala5) {
+    jump_spd *= 1.25; // pulo 25% mais alto nas salas 3 e 5
+}
+>>>>>>> b2e06b60eb060ca0539c3e2911c2fbd8b128c254
