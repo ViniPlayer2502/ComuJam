@@ -7,10 +7,10 @@
   },
   "bitDepth":1,
   "channelFormat":0,
-  "compression":3,
+  "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":210.0,
+  "duration":3.0,
   "exportDir":"",
   "name":"soun_morte",
   "parent":{
@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"soun_morte.mp3",
-  "volume":0.12,
+  "volume":0.5,
 }
