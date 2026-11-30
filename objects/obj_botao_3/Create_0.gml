@@ -11,5 +11,5 @@ val_cor = 0;
 
 minha_funcao = function()
 {
-    room_goto(r_tutorial)
+    room_goto(r_menu)
 }

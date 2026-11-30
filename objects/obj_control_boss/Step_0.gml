@@ -102,3 +102,14 @@ if (_tiro_devolvido != noone && _tiro_devolvido.refletido) {
     invencivel_boss = 10;
     instance_destroy(_tiro_devolvido);
 }
+
+// Segurar ESC por 5 segundos para voltar ao menu
+if (keyboard_check(vk_escape)) {
+    tempo_esc++;
+    if (tempo_esc >= tempo_esc_max) {
+        room_goto(rm_menu); // Troque rm_menu pelo nome exato da sua sala de menu
+        exit;
+    }
+} else {
+    tempo_esc = 0; // Zera o contador se o jogador soltar o ESC antes dos 5s
+}
