@@ -13,5 +13,5 @@ minha_funcao = function()
 {
     // Jogar: vai pra cutscene (ele cai no inferno), e ela manda pra fase 1.
     // Quando a cutscene 1 (São Pedro) ficar pronta, troque por ela aqui.
-    room_goto(r_cutscene2)
+    room_goto_next()
 }
